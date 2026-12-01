@@ -1,0 +1,22 @@
+{
+	"name": "Disco Cartel",
+	"description": "Disco Cartel turns a Broker's stimm into an eye-beam light show with music",
+	"version": "1.0.0",
+	"author": "Wobin",
+	"homepage": "https://www.nexusmods.com/warhammer40kdarktide/mods/1703",
+	"source": "https://github.com/Wobin/Disco-Cartel",
+	"funding": {
+		"kofi": "https://ko-fi.com/wobin_dwonderdog"
+	},
+	"nexusId": "1703",
+	"order": {
+		"require": [
+			"SimpleAudio"
+		],
+		"this_after": [
+			"SimpleAudio",
+			"Astropath"
+		],
+		"this_before": []
+	}
+}
