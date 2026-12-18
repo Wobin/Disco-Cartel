@@ -84,6 +84,12 @@ local function crc_of(share, track)
 	return library:local_crc(track._path)
 end
 
+local function hash_pending(share, track)
+	local library = share and share.library
+
+	return library ~= nil and library.hashing ~= nil and library:hashing(track._path) == true
+end
+
 Share.server_ms = function()
 	local backend = Managers.backend
 	local ms = backend and backend.get_server_time and backend:get_server_time() or os_time() * 1000
@@ -186,7 +192,7 @@ Share.trigger = function(kind)
 	local advance = true
 	local published = track_named(last_published_name)
 
-	if share and announce_enabled() and not crc and published and published.file_path ~= track.file_path then
+	if share and announce_enabled() and not crc and hash_pending(share, track) and published and published.file_path ~= track.file_path then
 		track = published
 		crc, size = crc_of(share, track)
 		advance = false

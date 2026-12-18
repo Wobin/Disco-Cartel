@@ -1,7 +1,7 @@
 --[[
 	Name: Disco Cartel
 	Author: Wobin
-	Date: 01/12/2026
+	Date: 19/12/2026
 	Repository: https://github.com/Wobin/Disco-Cartel
 ]]--
 
